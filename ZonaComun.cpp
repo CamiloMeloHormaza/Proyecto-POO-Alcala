@@ -1,6 +1,7 @@
 #include "ZonaComun.h"
 #include "Residente.h"
 #include <string>
+#include <stdexcept>
 using namespace std;
 ZonaComun::ZonaComun(){
     nombre="";
@@ -27,6 +28,9 @@ int ZonaComun::getAforoMaximo(){
 }
 
 void ZonaComun::setAforoMaximo(int aforoMaximo){
+    if (aforoMaximo <= 0){
+        throw invalid_argument("El aforo maximo debe ser mayor que cero.");
+    }
     this->aforoMaximo=aforoMaximo;
 }
 
@@ -35,13 +39,16 @@ double ZonaComun::getCostoReserva(){
 }
 
 void ZonaComun::setCostoReserva(double costoReserva){
+    if (costoReserva <= 0.0){
+        throw invalid_argument("El costo de reserva debe ser mayor que cero.");
+    }
     this->costoReserva=costoReserva;
 }
 list<Residente*> ZonaComun::getResidentes(){return residentes;}
 void ZonaComun::setResidentes(list<Residente*> residentes){this->residentes=residentes;}
 double ZonaComun::calcularPromedioEdadResidentes(){
     if (residentes.empty()){
-        return 0.0;
+        throw logic_error("No hay residentes para calcular el promedio de edad.");
     } else {
         double suma=0.0;
         for (Residente* residente : residentes){
