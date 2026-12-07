@@ -73,8 +73,10 @@ void Residente::reservarZonaComun(ZonaComun* zona) {
 
 void Residente::reservarZonaComun(ZonaComun* zona, string observacion) {
     reservarZonaComun(zona);
-    cout << "[Reserva con nota] " << nombre << " reservo " << zona->getNombre()
-    << " -> Nota: " << observacion << endl;
+    if (zona != nullptr) {
+        cout << "[Reserva con nota] " << nombre << " reservo " << zona->getNombre()
+        << " -> Nota: " << observacion << endl;
+    }
 }
 
 vector<string> Residente::mostrarNombresZonasReservadas() {
